@@ -1,279 +1,213 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Словарь: Механика</title>
-    <style>
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
-
-        body {
-            background-color: #ffffff; /* Белый фон */
-            color: #000000; /* Черный текст */
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            padding: 40px 20px;
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-        }
-
-        h1 {
-            margin-bottom: 30px;
-            font-weight: bold;
-            color: #000000;
-        }
-
-        /* Контейнер для таблиц */
-        .tables-container {
-            display: flex;
-            flex-direction: column;
-            width: 100%;
-            max-width: 800px; 
-        }
-
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            border: 2px solid #000000; /* Черная рамка вокруг таблицы */
-            margin-bottom: 40px; /* Отступ между таблицами */
-        }
-
-        /* Ячейки */
-        td {
-            padding: 15px 20px;
-            border: 1px solid #000000; /* Черные линии сетки */
-            cursor: pointer;
-            position: relative;
-            width: 50%;
-            vertical-align: top;
-            transition: background-color 0.2s;
-        }
-
-        /* Подсветка при наведении */
-        td:hover {
-            background-color: #e0e0e0; 
-        }
-
-        /* Текст внутри ячейки */
-        .rus {
-            display: block;
-            font-size: 16px;
-            font-weight: bold;
-            color: #000000;
-            margin-bottom: 4px;
-        }
-
-        .eng {
-            display: block;
-            font-size: 14px;
-            color: #000000;
-            font-style: italic;
-            padding-right: 25px; 
-        }
-
-        /* Иконка звука */
-        td::after {
-            content: '🔊';
-            position: absolute;
-            right: 10px;
-            top: 50%;
-            transform: translateY(-50%);
-            opacity: 0.3;
-            font-size: 18px;
-            transition: opacity 0.2s;
-        }
-
-        td:hover::after {
-            opacity: 1;
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Energy Vocabulary</title>
+<style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+        background: #fff; color: #000;
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        padding: 32px 18px; min-height: 100vh;
+        display: flex; flex-direction: column; align-items: center;
+    }
+    h1 { margin-bottom: 12px; text-align: center; font-size: clamp(22px, 4vw, 30px); }
+    .hint { text-align: center; color: #444; margin-bottom: 26px; font-size: 14px; }
+    .tables-container { width: 100%; max-width: 850px; }
+    h2 { font-size: 19px; margin: 8px 0 12px; }
+    table {
+        width: 100%; border-collapse: collapse;
+        border: 2px solid #000; margin-bottom: 34px;
+        table-layout: fixed;
+    }
+    th, td {
+        width: 50%; border: 1px solid #000;
+        padding: 13px 16px; text-align: left;
+        vertical-align: middle;
+    }
+    th { background: #f0f0f0; font-size: 14px; }
+    td { cursor: pointer; position: relative; transition: background-color .18s; }
+    td:hover { background: #e8e8e8; }
+    td:active { background: #d8d8d8; }
+    .eng { display: block; font-size: 16px; font-weight: 600; padding-right: 26px; }
+    .rus { display: block; font-size: 15px; color: #222; }
+    td:first-child::after {
+        content: "🔊"; position: absolute; right: 10px; top: 50%;
+        transform: translateY(-50%); opacity: .35; font-size: 16px;
+    }
+    td:first-child:hover::after { opacity: 1; }
+    .voice-controls {
+        display: flex; align-items: center; justify-content: center;
+        gap: 10px; flex-wrap: wrap; margin: 0 0 26px;
+        font-size: 14px;
+    }
+    select, button {
+        font: inherit; border: 1px solid #222; border-radius: 6px;
+        background: #fff; color: #000; padding: 8px 10px;
+    }
+    button { cursor: pointer; }
+    button:hover { background: #eee; }
+    .status { min-height: 20px; text-align: center; color: #555; font-size: 13px; margin-top: -16px; margin-bottom: 20px; }
+    @media (max-width: 520px) {
+        body { padding: 22px 10px; }
+        th, td { padding: 11px 9px; }
+        .eng { font-size: 14px; padding-right: 20px; overflow-wrap: anywhere; }
+        .rus { font-size: 13px; }
+        td:first-child::after { right: 5px; font-size: 13px; }
+    }
+</style>
 </head>
 <body>
+<h1>ENERGY VOCABULARY</h1>
+<p class="hint">Нажмите на английское слово или выражение, чтобы услышать произношение.</p>
 
-    <h1>MECHANICS VOCABULARY</h1>
+<div class="voice-controls">
+    <label for="voiceSelect">Английский голос:</label>
+    <select id="voiceSelect" aria-label="Выбор английского голоса">
+        <option value="">Автоматический выбор</option>
+    </select>
+    <button type="button" id="testVoice">Проверить голос</button>
+</div>
+<div class="status" id="status" aria-live="polite"></div>
 
-    <div class="tables-container">
-        
-        <!-- ========================================== -->
-        <!-- ПЕРВАЯ ТАБЛИЦА -->
-        <!-- ВАЖНО: В onclick="playAudio('...')" впишите имя вашего .m4a файла! -->
-        <!-- ========================================== -->
-        <table>
-            <tbody>
-                <tr>
-                    <td onclick="playAudio('audio1.m4a')">
-                        <span class="rus">условие</span><span class="eng">condition</span>
-                    </td>
-                    <td onclick="playAudio('audio2.m4a')">
-                        <span class="rus">действие</span><span class="eng">action</span>
-                    </td>
-                </tr>
-                <tr>
-                    <td onclick="playAudio('audio3.m4a')">
-                        <span class="rus">применять</span><span class="eng">to apply</span>
-                    </td>
-                    <td onclick="playAudio('audio4.m4a')">
-                        <span class="rus">основывать</span><span class="eng">to found</span>
-                    </td>
-                </tr>
-                <tr>
-                    <td onclick="playAudio('audio5.m4a')">
-                        <span class="rus">пространство</span><span class="eng">space</span>
-                    </td>
-                    <td onclick="playAudio('audio6.m4a')">
-                        <span class="rus">положение</span><span class="eng">position</span>
-                    </td>
-                </tr>
-                <tr>
-                    <td onclick="playAudio('audio7.m4a')">
-                        <span class="rus">мера</span><span class="eng">measure</span>
-                    </td>
-                    <td onclick="playAudio('audio8.m4a')">
-                        <span class="rus">ссылаться на</span><span class="eng">to refer to</span>
-                    </td>
-                </tr>
-                <tr>
-                    <td onclick="playAudio('audio9.m4a')">
-                        <span class="rus">требовать</span><span class="eng">to require</span>
-                    </td>
-                    <td onclick="playAudio('audio10.m4a')">
-                        <span class="rus">как ..., так и ...</span><span class="eng">both ... and ...</span>
-                    </td>
-                </tr>
-                <tr>
-                    <td onclick="playAudio('audio11.m4a')">
-                        <span class="rus">использовать</span><span class="eng">to use</span>
-                    </td>
-                    <td onclick="playAudio('audio12.m4a')">
-                        <span class="rus">сопротивляться</span><span class="eng">to resist</span>
-                    </td>
-                </tr>
-                <tr>
-                    <td onclick="playAudio('audio13.m4a')">
-                        <span class="rus">поступательное движение</span><span class="eng">translational motion</span>
-                    </td>
-                    <td onclick="playAudio('audio14.m4a')">
-                        <span class="rus">сила</span><span class="eng">force</span>
-                    </td>
-                </tr>
-                <tr>
-                    <td onclick="playAudio('audio15.m4a')">
-                        <span class="rus">величина</span><span class="eng">magnitude</span>
-                    </td>
-                    <td onclick="playAudio('audio16.m4a')">
-                        <span class="rus">направлять</span><span class="eng">to direct</span>
-                    </td>
-                </tr>
-                <tr>
-                    <td onclick="playAudio('audio17.m4a')">
-                        <span class="rus">изменять</span><span class="eng">to vary</span>
-                    </td>
-                    <td onclick="playAudio('audio18.m4a')">
-                        <span class="rus">скорость</span><span class="eng">velocity</span>
-                    </td>
-                </tr>
-                <tr>
-                    <td onclick="playAudio('audio19.m4a')">
-                        <span class="rus">иметь дело с</span><span class="eng">to deal with</span>
-                    </td>
-                    <td onclick="playAudio('audio20.m4a')">
-                        <span class="rus">количество / величина</span><span class="eng">quantity</span>
-                    </td>
-                </tr>
-            </tbody>
-        </table>
+<main class="tables-container">
+    <h2>Exercise 1. Words and expressions</h2>
+    <table>
+        <thead><tr><th>English</th><th>Русский перевод</th></tr></thead>
+        <tbody id="exercise1"></tbody>
+    </table>
 
-        <!-- ========================================== -->
-        <!-- ВТОРАЯ ТАБЛИЦА -->
-        <!-- ========================================== -->
-        <table>
-            <tbody>
-                <tr>
-                    <td onclick="playAudio('audio21.m4a')">
-                        <span class="rus">скорость тела</span><span class="eng">body velocity</span>
-                    </td>
-                    <td onclick="playAudio('audio22.m4a')">
-                        <span class="rus">сопротивление изменению</span><span class="eng">resistance to change</span>
-                    </td>
-                </tr>
-                <tr>
-                    <td onclick="playAudio('audio23.m4a')">
-                        <span class="rus">величина силы</span><span class="eng">magnitude of the force</span>
-                    </td>
-                    <td onclick="playAudio('audio24.m4a')">
-                        <span class="rus">как сила, так и движение</span><span class="eng">both force and motion</span>
-                    </td>
-                </tr>
-                <tr>
-                    <td onclick="playAudio('audio25.m4a')">
-                        <span class="rus">ссылаться на факт</span><span class="eng">to refer to the fact</span>
-                    </td>
-                    <td onclick="playAudio('audio26.m4a')">
-                        <span class="rus">измерять нужное время</span><span class="eng">to measure the required time</span>
-                    </td>
-                </tr>
-                <tr>
-                    <td onclick="playAudio('audio27.m4a')">
-                        <span class="rus">точка приложения</span><span class="eng">point of application</span>
-                    </td>
-                    <td onclick="playAudio('audio28.m4a')">
-                        <span class="rus">прикладная наука</span><span class="eng">applied science</span>
-                    </td>
-                </tr>
-                <tr>
-                    <td onclick="playAudio('audio29.m4a')">
-                        <span class="rus">точка отсчета координат</span><span class="eng">reference point of origin</span>
-                    </td>
-                    <td onclick="playAudio('audio30.m4a')">
-                        <span class="rus">изменение скорости</span><span class="eng">variation of velocity</span>
-                    </td>
-                </tr>
-                <tr>
-                    <td onclick="playAudio('audio31.m4a')">
-                        <span class="rus">состояние покоя</span><span class="eng">condition of rest</span>
-                    </td>
-                    <td onclick="playAudio('audio32.m4a')">
-                        <span class="rus">под воздействием силы</span><span class="eng">under the action of force</span>
-                    </td>
-                </tr>
-                <tr>
-                    <td onclick="playAudio('audio33.m4a')">
-                        <span class="rus">положение точки P</span><span class="eng">position of the point P</span>
-                    </td>
-                    <td onclick="playAudio('audio34.m4a')">
-                        <span class="rus">направление силы</span><span class="eng">direction of the force</span>
-                    </td>
-                </tr>
-            </tbody>
-        </table>
+    <h2>Exercise 3. Word combinations</h2>
+    <table>
+        <thead><tr><th>English</th><th>Русский перевод</th></tr></thead>
+        <tbody id="exercise3"></tbody>
+    </table>
+</main>
 
-    </div>
+<script>
+const exercise1 = [
+    ["capacity", "способность; вместимость"],
+    ["to perform", "выполнять; совершать"],
+    ["property", "свойство"],
+    ["ability", "способность; умение"],
+    ["to differ", "отличаться; различаться"],
+    ["since", "с тех пор как; поскольку (предлог, союз)"],
+    ["to add", "добавлять; прибавлять"],
+    ["a number of", "ряд; несколько"],
+    ["to provide", "обеспечивать; предоставлять"],
+    ["to make", "делать; производить"],
+    ["to require", "требовать"],
+    ["to release", "высвобождать; выделять"],
+    ["to generate", "производить; генерировать"]
+];
 
-    <script>
-        // Создаем один аудио-плеер для всех слов
-        const audioPlayer = new Audio();
+const exercise3 = [
+    ["mechanical appliances", "механические приспособления"],
+    ["energy loss of a body", "потеря энергии тела"],
+    ["to give out heat", "высвобождать энергию"],
+    ["various purposes", "различные цели"],
+    ["the law of energy conservation", "закон сохранения энергии"],
+    ["sound energy", "звуковая энергия"],
+    ["in the form of heat", "в виде тепла"],
+    ["different types of energy", "различные виды энергии"],
+    ["to generate nuclear energy", "производить атомную энергию"],
+    ["to suit one's requirements", "отвечать требованиям"],
+    ["a physical property", "физическое свойство"],
+    ["natural sources", "природные источники"],
+    ["to perform work", "выполнять работу"],
+    ["the research on physics", "исследования в области физики"],
+    ["electrical equipment", "электрооборудование"],
+    ["to perceive sound", "воспринимать звук"],
+    ["a chemical reaction", "химическая реакция"],
+    ["light energy", "световая энергия"]
+];
 
-        function playAudio(fileName) {
-            // Если имя файла не указано, ничего не делаем
-            if (!fileName || fileName.trim() === '') return;
+function fillTable(id, words) {
+    const tbody = document.getElementById(id);
+    words.forEach(([english, russian]) => {
+        const tr = document.createElement("tr");
+        const enCell = document.createElement("td");
+        const ruCell = document.createElement("td");
+        enCell.innerHTML = `<span class="eng"></span>`;
+        enCell.querySelector(".eng").textContent = english;
+        ruCell.innerHTML = `<span class="rus"></span>`;
+        ruCell.querySelector(".rus").textContent = russian;
+        enCell.title = "Нажмите, чтобы прослушать";
+        enCell.addEventListener("click", () => speak(english));
+        tr.append(enCell, ruCell);
+        tbody.appendChild(tr);
+    });
+}
 
-            // Останавливаем предыдущий звук, если он еще играет
-            audioPlayer.pause();
-            
-            // Устанавливаем путь к новому файлу
-            audioPlayer.src = fileName;
-            audioPlayer.currentTime = 0; // Начинаем с самого начала
-            
-            // Воспроизводим
-            audioPlayer.play().catch(error => {
-                console.error("Ошибка: Не удалось воспроизвести файл " + fileName);
-            });
+fillTable("exercise1", exercise1);
+fillTable("exercise3", exercise3);
+
+const voiceSelect = document.getElementById("voiceSelect");
+const status = document.getElementById("status");
+let voices = [];
+
+function loadVoices() {
+    if (!("speechSynthesis" in window)) {
+        status.textContent = "К сожалению, этот браузер не поддерживает озвучивание.";
+        return;
+    }
+    voices = speechSynthesis.getVoices().filter(v => /^en(-|_)/i.test(v.lang));
+    const previous = voiceSelect.value;
+    voiceSelect.innerHTML = '<option value="">Автоматический выбор</option>';
+    voices.forEach((voice, index) => {
+        const option = document.createElement("option");
+        option.value = String(index);
+        option.textContent = `${voice.name} (${voice.lang})`;
+        voiceSelect.appendChild(option);
+    });
+    if (previous && Number(previous) < voices.length) voiceSelect.value = previous;
+    if (!voices.length) {
+        status.textContent = "Английские голоса пока не найдены. Браузер попробует использовать голос по умолчанию.";
+    } else {
+        status.textContent = `${voices.length} английских голос(ов) доступно.`;
+    }
+}
+
+function speak(text) {
+    if (!("speechSynthesis" in window)) {
+        status.textContent = "Озвучивание не поддерживается этим браузером.";
+        return;
+    }
+    speechSynthesis.cancel();
+    const utterance = new SpeechSynthesisUtterance(text);
+    utterance.lang = "en-US";
+    utterance.rate = 0.88;
+    utterance.pitch = 1;
+
+    const selected = voiceSelect.value;
+    if (selected !== "" && voices[Number(selected)]) {
+        utterance.voice = voices[Number(selected)];
+        utterance.lang = utterance.voice.lang;
+    } else {
+        const preferred = voices.find(v => /^en-GB/i.test(v.lang)) ||
+                          voices.find(v => /^en-US/i.test(v.lang)) || voices[0];
+        if (preferred) {
+            utterance.voice = preferred;
+            utterance.lang = preferred.lang;
         }
-    </script>
+    }
+    utterance.onerror = () => {
+        status.textContent = "Не удалось воспроизвести произношение. Проверьте настройки звука устройства.";
+    };
+    speechSynthesis.speak(utterance);
+}
+
+document.getElementById("testVoice").addEventListener("click", () => {
+    speak("Hello! This is an English pronunciation test.");
+});
+
+if ("speechSynthesis" in window) {
+    loadVoices();
+    speechSynthesis.onvoiceschanged = loadVoices;
+} else {
+    status.textContent = "Ваш браузер не поддерживает синтез речи.";
+}
+</script>
 </body>
 </html>
